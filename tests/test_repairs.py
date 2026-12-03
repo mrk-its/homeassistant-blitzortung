@@ -46,7 +46,7 @@ async def _setup_flow(
     flow.hass = hass
     flow.data = {"entry_id": entry.entry_id}
     flow.handler = issue_id
-    flow.issue_id = issue_id
+    flow.context = {"issue_id": issue_id}
     return flow
 
 
@@ -65,7 +65,7 @@ async def _setup_radius_flow(
     flow.hass = hass
     flow.data = {"entry_id": entry.entry_id}
     flow.handler = issue_id
-    flow.issue_id = issue_id
+    flow.context = {"issue_id": issue_id}
     return flow
 
 
@@ -109,7 +109,7 @@ async def test_confirm_step_unknown_entry(
     flow.hass = hass
     flow.data = {"entry_id": "nonexistent_entry_id"}
     flow.handler = "max_tracked_lightnings_warning_nonexistent"
-    flow.issue_id = "max_tracked_lightnings_warning_nonexistent"
+    flow.context = {"issue_id": "max_tracked_lightnings_warning_nonexistent"}
 
     result = await flow.async_step_confirm(user_input={})
     assert result["type"] == "abort"
@@ -180,7 +180,7 @@ async def test_radius_fix_flow_shows_form_then_reduces_value(
     manager = repairs_flow_manager(hass)
     assert manager is not None
     result = await manager.async_init(
-        DOMAIN, context={"source": "user"}, data={"issue_id": issue_id}
+        DOMAIN, context={"source": "user", "issue_id": issue_id}
     )
     assert result["type"] == "form"
     assert result["step_id"] == "confirm"
@@ -238,7 +238,7 @@ async def test_radius_confirm_step_unknown_entry(
     flow.hass = hass
     flow.data = {"entry_id": "nonexistent_entry_id"}
     flow.handler = "radius_max_warning_nonexistent"
-    flow.issue_id = "radius_max_warning_nonexistent"
+    flow.context = {"issue_id": "radius_max_warning_nonexistent"}
 
     result = await flow.async_step_confirm(user_input={})
     assert result["type"] == "abort"
@@ -272,7 +272,7 @@ async def _setup_time_window_flow(
     flow.hass = hass
     flow.data = {"entry_id": entry.entry_id}
     flow.handler = issue_id
-    flow.issue_id = issue_id
+    flow.context = {"issue_id": issue_id}
     return flow
 
 
@@ -346,7 +346,7 @@ async def test_time_window_confirm_step_unknown_entry(
     flow.hass = hass
     flow.data = {"entry_id": "nonexistent_entry_id"}
     flow.handler = "time_window_max_warning_nonexistent"
-    flow.issue_id = "time_window_max_warning_nonexistent"
+    flow.context = {"issue_id": "time_window_max_warning_nonexistent"}
 
     result = await flow.async_step_confirm(user_input={})
     assert result["type"] == "abort"
