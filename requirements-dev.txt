@@ -1,5 +1,5 @@
 homeassistant
-prek==0.5.12
+prek==0.6.0
 pytest-cov==7.1.0
 pytest-homeassistant==2026.12.1
 ruff==0.17.6
