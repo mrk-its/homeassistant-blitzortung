@@ -20,6 +20,7 @@ The toolchain is **prek** (not pre-commit), **ruff** for lint+format, **pytest**
 Pyproject target-version is `py313`. The test plugin requires Python >=3.14.2. CI runs Python 3.14 with `uv`.
 
 - Only `pytest-homeassistant` is pinned in `requirements-dev.txt`; it pins `homeassistant` to its own version, so bump the plugin alone (Dependabot does it in the `hass` group).
+- Keep the `[bluetooth]` extra on `pytest-homeassistant`: the plugin's autouse `mock_bluetooth_adapters` fixture patches `habluetooth` internals, and only the extra pins `habluetooth` to the version HA expects (otherwise the newest one is pulled in via `home-assistant-bluetooth`).
 
 ### Lint & format
 
