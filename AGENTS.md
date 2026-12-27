@@ -70,7 +70,7 @@ Key facts:
 
 ## Translations
 
-`strings.json` is the source of truth. All 10 translation files in `translations/` (en, fi, fr, hr, nb, nl, pl, sk, sl, ua) must be updated together when adding/changing user-facing strings.
+`strings.json` is the source of truth. All 11 translation files in `translations/` (de, en, fi, fr, hr, nb, nl, pl, sk, sl, ua) must be updated together when adding/changing user-facing strings.
 
 ## Code style
 
