@@ -44,6 +44,10 @@ from .mqtt import Message
 
 _LOGGER = logging.getLogger(__name__)
 
+# Entities are pushed by the coordinator and never polled, so there is no
+# update call to limit.
+PARALLEL_UPDATES = 0
+
 
 @dataclass(frozen=True, kw_only=True)
 class BlitzortungSensorEntityDescription(SensorEntityDescription):
