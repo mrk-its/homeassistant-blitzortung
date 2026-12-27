@@ -123,7 +123,8 @@
           }
         },
         "abort": {
-          "issue_ignored": "Probleem genegeerd"
+          "issue_ignored": "Probleem genegeerd",
+          "entry_not_found": "De configuratie-invoer bestaat niet meer."
         }
       },
       "title": "{name}: groot aantal gevolgde bliksems"
@@ -135,6 +136,9 @@
             "description": "De ingestelde bliksemdetectiestraal ({radius}) overschrijdt het maximum van {radius_max}. De gegevens voor deze integratie worden geleverd door een openbare MQTT-server waarvan de beheerkosten toenemen met het gebied waarop elke gebruiker zich abonneert. Om de dienst houdbaar te houden, is de maximale straal verlaagd naar {radius_max}.\n\nVerzend om de straal te verkleinen naar {radius_max}, of wijzig deze zelf in de configuratie-opties. Dit probleem kan niet worden genegeerd en komt na elke herstart terug totdat de straal {radius_max} of kleiner is.\n\nAls u wilt helpen de serverkosten te dekken, kunt u het project steunen via [buymeacoffee.com/emrk]({donate_url}).",
             "submit": "Verklein de straal"
           }
+        },
+        "abort": {
+          "entry_not_found": "De configuratie-invoer bestaat niet meer."
         }
       },
       "title": "{name}: grote bliksemdetectiestraal"
@@ -151,7 +155,8 @@
           }
         },
         "abort": {
-          "issue_ignored": "Probleem genegeerd"
+          "issue_ignored": "Probleem genegeerd",
+          "entry_not_found": "De configuratie-invoer bestaat niet meer."
         }
       },
       "title": "{name}: groot tijdvenster"

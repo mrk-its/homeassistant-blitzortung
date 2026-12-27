@@ -144,6 +144,7 @@ async def async_setup_entry(  # noqa: PLR0912
                 "name": config_entry.data[CONF_NAME],
             },
             data={"entry_id": config_entry.entry_id},
+            config_entry_id=config_entry.entry_id,
         )
     else:
         _async_delete_max_tracked_issue(hass, config_entry.entry_id)
@@ -164,6 +165,7 @@ async def async_setup_entry(  # noqa: PLR0912
                 "donate_url": DONATE_URL,
             },
             data={"entry_id": config_entry.entry_id},
+            config_entry_id=config_entry.entry_id,
         )
         ir.async_ignore_issue(hass, DOMAIN, radius_issue_id, False)
     else:
@@ -191,6 +193,7 @@ async def async_setup_entry(  # noqa: PLR0912
                 "name": config_entry.data[CONF_NAME],
             },
             data={"entry_id": config_entry.entry_id},
+            config_entry_id=config_entry.entry_id,
         )
     else:
         _async_delete_time_window_max_issue(hass, config_entry.entry_id)
@@ -263,10 +266,6 @@ async def async_unload_entry(
     """Unload a config entry."""
     await config_entry.runtime_data.disconnect()
     _LOGGER.debug("Disconnected")
-
-    _async_delete_max_tracked_issue(hass, config_entry.entry_id)
-    _async_delete_radius_max_issue(hass, config_entry.entry_id)
-    _async_delete_time_window_max_issue(hass, config_entry.entry_id)
 
     return await hass.config_entries.async_unload_platforms(config_entry, PLATFORMS)
 

@@ -2,20 +2,20 @@
   "config": {
     "step": {
       "user": {
-        "description": "Wähle die Art der Konfiguration für die Blitzortung-Integration.\n\nDie Daten für diese Integration liefert ein öffentlicher MQTT-Server, der eigens für dieses Projekt betrieben wird. Sein Betrieb kostet jeden Monat Geld. Wenn du die Integration nützlich findest, unterstütze bitte den Betrieb des Servers unter [buymeacoffee.com/emrk]({donate_url}).",
+        "description": "W\u00e4hle die Art der Konfiguration f\u00fcr die Blitzortung-Integration.\n\nDie Daten f\u00fcr diese Integration liefert ein \u00f6ffentlicher MQTT-Server, der eigens f\u00fcr dieses Projekt betrieben wird. Sein Betrieb kostet jeden Monat Geld. Wenn du die Integration n\u00fctzlich findest, unterst\u00fctze bitte den Betrieb des Servers unter [buymeacoffee.com/emrk]({donate_url}).",
         "data": {
           "config_type": "Art der Konfiguration"
         },
         "data_description": {
-          "config_type": "Die Integration kann mit festen Koordinaten arbeiten oder einer Standort-Entität folgen."
+          "config_type": "Die Integration kann mit festen Koordinaten arbeiten oder einer Standort-Entit\u00e4t folgen."
         }
       },
       "entity": {
         "data": {
-          "location_entity": "Standort-Entität"
+          "location_entity": "Standort-Entit\u00e4t"
         },
         "data_description": {
-          "location_entity": "Die Entität vom Typ `device_tracker`, `person` oder `zone`, deren Standort die Integration verwendet."
+          "location_entity": "Die Entit\u00e4t vom Typ `device_tracker`, `person` oder `zone`, deren Standort die Integration verwendet."
         }
       },
       "coordinates": {
@@ -24,28 +24,28 @@
           "location": "Standort"
         },
         "data_description": {
-          "name": "Der Name, den die Integration für diese Konfiguration verwendet.",
-          "location": "Der Standort, für den Blitze erfasst werden."
+          "name": "Der Name, den die Integration f\u00fcr diese Konfiguration verwendet.",
+          "location": "Der Standort, f\u00fcr den Blitze erfasst werden."
         }
       },
       "reconfigure": {
-        "description": "Konfiguration für {name} aktualisieren.",
+        "description": "Konfiguration f\u00fcr {name} aktualisieren.",
         "data": {
           "location": "Standort"
         },
         "data_description": {
-          "location": "Der Standort, für den Blitze erfasst werden."
+          "location": "Der Standort, f\u00fcr den Blitze erfasst werden."
         }
       }
     },
     "error": {
-      "entity_without_unique_id": "Die ausgewählte Entität hat keine eindeutige ID. Bitte verwende eine andere Entität.",
-      "entity_without_coordinates": "Die ausgewählte Entität liefert keine Koordinaten."
+      "entity_without_unique_id": "Die ausgew\u00e4hlte Entit\u00e4t hat keine eindeutige ID. Bitte verwende eine andere Entit\u00e4t.",
+      "entity_without_coordinates": "Die ausgew\u00e4hlte Entit\u00e4t liefert keine Koordinaten."
     },
     "abort": {
       "already_configured": "Der Dienst ist bereits konfiguriert",
       "reconfigure_successful": "Die Neukonfiguration war erfolgreich",
-      "reconfigure_not_supported": "Einträge, die auf einer Entität beruhen, können nicht neu konfiguriert werden."
+      "reconfigure_not_supported": "Eintr\u00e4ge, die auf einer Entit\u00e4t beruhen, k\u00f6nnen nicht neu konfiguriert werden."
     }
   },
   "options": {
@@ -53,14 +53,14 @@
       "init": {
         "title": "Blitzortung-Optionen",
         "data": {
-          "radius": "Erfassungsradius für Blitze",
+          "radius": "Erfassungsradius f\u00fcr Blitze",
           "time_window": "Zeitfenster",
           "max_tracked_lightnings": "Maximale Anzahl an Blitzen"
         },
         "data_description": {
           "radius": "Radius des Kreises, in dem Blitze erfasst werden.",
           "time_window": "Wie lange erfasste Blitze erhalten bleiben, in Minuten.",
-          "max_tracked_lightnings": "Maximale Anzahl der verfolgten Blitze. Bei 0 werden keine Entitäten für einzelne Blitzeinschläge angelegt (die Sensoren funktionieren weiterhin)."
+          "max_tracked_lightnings": "Maximale Anzahl der verfolgten Blitze. Bei 0 werden keine Entit\u00e4ten f\u00fcr einzelne Blitzeinschl\u00e4ge angelegt (die Sensoren funktionieren weiterhin)."
         }
       }
     }
@@ -70,13 +70,13 @@
       "message": "Verbindung zum MQTT-Server von Blitzortung fehlgeschlagen: {error}"
     },
     "no_coordinates_from_entity": {
-      "message": "Die Entität {location_entity} liefert keine Koordinaten."
+      "message": "Die Entit\u00e4t {location_entity} liefert keine Koordinaten."
     }
   },
   "selector": {
     "config_type": {
       "options": {
-        "entity": "Standort-Entität",
+        "entity": "Standort-Entit\u00e4t",
         "coordinates": "Koordinaten"
       }
     }
@@ -90,12 +90,12 @@
             "name": "Breitengrad"
           },
           "lon": {
-            "name": "Längengrad"
+            "name": "L\u00e4ngengrad"
           }
         }
       },
       "counter": {
-        "name": "Blitzzähler"
+        "name": "Blitzz\u00e4hler"
       },
       "distance": {
         "name": "Blitzentfernung",
@@ -104,7 +104,7 @@
             "name": "Breitengrad"
           },
           "lon": {
-            "name": "Längengrad"
+            "name": "L\u00e4ngengrad"
           }
         }
       }
@@ -115,7 +115,7 @@
       "fix_flow": {
         "step": {
           "init": {
-            "description": "Eine große Anzahl verfolgter Blitze ({tracked_lightnings}) kann zu höherem Speicherverbrauch, einer instabilen Oberfläche oder unkontrolliertem Wachstum der Datenbank führen.\n\nWähle, ob du die Anzahl der verfolgten Blitze verringern oder das Problem ignorieren möchtest. Du kannst die Anzahl auch selbst in den Optionen des Eintrags ändern.",
+            "description": "Eine gro\u00dfe Anzahl verfolgter Blitze ({tracked_lightnings}) kann zu h\u00f6herem Speicherverbrauch, einer instabilen Oberfl\u00e4che oder unkontrolliertem Wachstum der Datenbank f\u00fchren.\n\nW\u00e4hle, ob du die Anzahl der verfolgten Blitze verringern oder das Problem ignorieren m\u00f6chtest. Du kannst die Anzahl auch selbst in den Optionen des Eintrags \u00e4ndern.",
             "menu_options": {
               "confirm": "Auf {max_tracked_lightnings} verringern",
               "ignore": "Ignorieren"
@@ -123,27 +123,31 @@
           }
         },
         "abort": {
-          "issue_ignored": "Problem wird ignoriert"
+          "issue_ignored": "Problem wird ignoriert",
+          "entry_not_found": "Der Konfigurationseintrag existiert nicht mehr."
         }
       },
-      "title": "{name}: große Anzahl verfolgter Blitze"
+      "title": "{name}: gro\u00dfe Anzahl verfolgter Blitze"
     },
     "radius_max_warning": {
       "fix_flow": {
         "step": {
           "confirm": {
-            "description": "Der eingestellte Erfassungsradius für Blitze ({radius}) überschreitet das Maximum von {radius_max}. Die Daten für diese Integration liefert ein öffentlicher MQTT-Server, dessen Betriebskosten mit der Fläche steigen, die jeder Benutzer abonniert. Damit der Dienst dauerhaft bestehen kann, wurde der maximale Radius auf {radius_max} gesenkt.\n\nSende das Formular ab, um den Radius auf {radius_max} zu verringern, oder ändere ihn selbst in den Optionen des Eintrags. Dieses Problem kann nicht ignoriert werden und erscheint nach jedem Neustart erneut, bis der Radius höchstens {radius_max} beträgt.\n\nWenn du dich an den Serverkosten beteiligen möchtest, kannst du das Projekt unter [buymeacoffee.com/emrk]({donate_url}) unterstützen.",
+            "description": "Der eingestellte Erfassungsradius f\u00fcr Blitze ({radius}) \u00fcberschreitet das Maximum von {radius_max}. Die Daten f\u00fcr diese Integration liefert ein \u00f6ffentlicher MQTT-Server, dessen Betriebskosten mit der Fl\u00e4che steigen, die jeder Benutzer abonniert. Damit der Dienst dauerhaft bestehen kann, wurde der maximale Radius auf {radius_max} gesenkt.\n\nSende das Formular ab, um den Radius auf {radius_max} zu verringern, oder \u00e4ndere ihn selbst in den Optionen des Eintrags. Dieses Problem kann nicht ignoriert werden und erscheint nach jedem Neustart erneut, bis der Radius h\u00f6chstens {radius_max} betr\u00e4gt.\n\nWenn du dich an den Serverkosten beteiligen m\u00f6chtest, kannst du das Projekt unter [buymeacoffee.com/emrk]({donate_url}) unterst\u00fctzen.",
             "submit": "Radius verringern"
           }
+        },
+        "abort": {
+          "entry_not_found": "Der Konfigurationseintrag existiert nicht mehr."
         }
       },
-      "title": "{name}: großer Erfassungsradius für Blitze"
+      "title": "{name}: gro\u00dfer Erfassungsradius f\u00fcr Blitze"
     },
     "time_window_max_warning": {
       "fix_flow": {
         "step": {
           "init": {
-            "description": "Ein großes Zeitfenster ({time_window}) kann zu höherem Speicherverbrauch, einer instabilen Oberfläche oder unkontrolliertem Wachstum der Datenbank führen.\n\nWähle, ob du das Zeitfenster verkleinern oder das Problem ignorieren möchtest. Du kannst das Zeitfenster auch selbst in den Optionen des Eintrags ändern.",
+            "description": "Ein gro\u00dfes Zeitfenster ({time_window}) kann zu h\u00f6herem Speicherverbrauch, einer instabilen Oberfl\u00e4che oder unkontrolliertem Wachstum der Datenbank f\u00fchren.\n\nW\u00e4hle, ob du das Zeitfenster verkleinern oder das Problem ignorieren m\u00f6chtest. Du kannst das Zeitfenster auch selbst in den Optionen des Eintrags \u00e4ndern.",
             "menu_options": {
               "confirm": "Auf {time_window_max} verringern",
               "ignore": "Ignorieren"
@@ -151,10 +155,11 @@
           }
         },
         "abort": {
-          "issue_ignored": "Problem wird ignoriert"
+          "issue_ignored": "Problem wird ignoriert",
+          "entry_not_found": "Der Konfigurationseintrag existiert nicht mehr."
         }
       },
-      "title": "{name}: großes Zeitfenster"
+      "title": "{name}: gro\u00dfes Zeitfenster"
     }
   }
 }

@@ -123,7 +123,8 @@
           }
         },
         "abort": {
-          "issue_ignored": "Probl\u00e8me ignor\u00e9"
+          "issue_ignored": "Probl\u00e8me ignor\u00e9",
+          "entry_not_found": "L'entr\u00e9e de configuration n'existe plus."
         }
       },
       "title": "{name}: grand nombre d'\u00e9clairs suivis"
@@ -135,6 +136,9 @@
             "description": "Le rayon de d\u00e9tection des \u00e9clairs configur\u00e9 ({radius}) d\u00e9passe le maximum de {radius_max}. Les donn\u00e9es de cette int\u00e9gration sont fournies par un serveur MQTT public dont les co\u00fbts de fonctionnement augmentent avec la zone \u00e0 laquelle chaque utilisateur s'abonne. Pour garder le service viable, le rayon maximal a \u00e9t\u00e9 abaiss\u00e9 \u00e0 {radius_max}.\n\nValidez pour r\u00e9duire le rayon \u00e0 {radius_max}, ou modifiez-le vous-m\u00eame dans les options de configuration. Ce probl\u00e8me ne peut pas \u00eatre ignor\u00e9 et reviendra apr\u00e8s chaque red\u00e9marrage tant que le rayon ne sera pas inf\u00e9rieur ou \u00e9gal \u00e0 {radius_max}.\n\nSi vous souhaitez aider \u00e0 couvrir les co\u00fbts du serveur, vous pouvez soutenir le projet sur [buymeacoffee.com/emrk]({donate_url}).",
             "submit": "R\u00e9duire le rayon"
           }
+        },
+        "abort": {
+          "entry_not_found": "L'entr\u00e9e de configuration n'existe plus."
         }
       },
       "title": "{name}: grand rayon de d\u00e9tection des \u00e9clairs"
@@ -151,7 +155,8 @@
           }
         },
         "abort": {
-          "issue_ignored": "Probl\u00e8me ignor\u00e9"
+          "issue_ignored": "Probl\u00e8me ignor\u00e9",
+          "entry_not_found": "L'entr\u00e9e de configuration n'existe plus."
         }
       },
       "title": "{name}: grande fen\u00eatre de temps"

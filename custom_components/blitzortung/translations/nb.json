@@ -123,7 +123,8 @@
           }
         },
         "abort": {
-          "issue_ignored": "Problem ignorert"
+          "issue_ignored": "Problem ignorert",
+          "entry_not_found": "Konfigurasjonsoppf\u00f8ringen finnes ikke lenger."
         }
       },
       "title": "{name}: stort antall sporede lyn"
@@ -135,6 +136,9 @@
             "description": "Den konfigurerte lyndeteksjonsradiusen ({radius}) overstiger maksimumet p\u00e5 {radius_max}. Dataene til denne integrasjonen leveres av en offentlig MQTT-server hvis driftskostnader \u00f8ker med omr\u00e5det hver bruker abonnerer p\u00e5. For \u00e5 holde tjenesten b\u00e6rekraftig er maksimal radius senket til {radius_max}.\n\nSend inn for \u00e5 redusere radiusen til {radius_max}, eller endre den selv i konfigurasjonsalternativene. Dette problemet kan ikke ignoreres og kommer tilbake etter hver omstart helt til radiusen er {radius_max} eller mindre.\n\nHvis du vil hjelpe til med \u00e5 dekke serverkostnadene, kan du st\u00f8tte prosjektet p\u00e5 [buymeacoffee.com/emrk]({donate_url}).",
             "submit": "Reduser radiusen"
           }
+        },
+        "abort": {
+          "entry_not_found": "Konfigurasjonsoppf\u00f8ringen finnes ikke lenger."
         }
       },
       "title": "{name}: stor lyndeteksjonsradius"
@@ -151,7 +155,8 @@
           }
         },
         "abort": {
-          "issue_ignored": "Problem ignorert"
+          "issue_ignored": "Problem ignorert",
+          "entry_not_found": "Konfigurasjonsoppf\u00f8ringen finnes ikke lenger."
         }
       },
       "title": "{name}: stort tidsvindu"
