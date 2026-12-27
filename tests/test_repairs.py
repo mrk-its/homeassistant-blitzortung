@@ -4,7 +4,6 @@ import json
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
-import pytest
 from homeassistant.components.repairs import repairs_flow_manager
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE, CONF_NAME
@@ -32,6 +31,14 @@ from custom_components.blitzortung.repairs import (
     TimeWindowMaxRepairFlow,
     async_create_fix_flow,
 )
+
+COMPONENT_DIR = Path(__file__).parents[1] / "custom_components" / "blitzortung"
+
+
+def _abort_strings(issue_key: str) -> dict[str, str]:
+    """Return the fix-flow abort strings declared for an issue in strings.json."""
+    strings = json.loads((COMPONENT_DIR / "strings.json").read_text())
+    return strings["issues"][issue_key]["fix_flow"]["abort"]
 
 
 async def _setup_flow(
@@ -117,6 +124,7 @@ async def test_confirm_step_unknown_entry(
     result = await flow.async_step_confirm(user_input={})
     assert result["type"] == "abort"
     assert result["reason"] == "entry_not_found"
+    assert result["reason"] in _abort_strings("max_tracked_lightnings_warning")
 
 
 async def test_ignore_step(
@@ -136,6 +144,7 @@ async def test_ignore_step(
     mock_ignore.assert_called_once_with(hass, DOMAIN, flow.issue_id, True)
     assert result["type"] == "abort"
     assert result["reason"] == "issue_ignored"
+    assert result["reason"] in _abort_strings("max_tracked_lightnings_warning")
 
 
 async def test_async_create_fix_flow_matches_warning_issue(
@@ -246,6 +255,7 @@ async def test_radius_confirm_step_unknown_entry(
     result = await flow.async_step_confirm(user_input={})
     assert result["type"] == "abort"
     assert result["reason"] == "entry_not_found"
+    assert result["reason"] in _abort_strings("radius_max_warning")
 
 
 async def test_async_create_fix_flow_matches_radius_issue(
@@ -354,6 +364,7 @@ async def test_time_window_confirm_step_unknown_entry(
     result = await flow.async_step_confirm(user_input={})
     assert result["type"] == "abort"
     assert result["reason"] == "entry_not_found"
+    assert result["reason"] in _abort_strings("time_window_max_warning")
 
 
 async def test_time_window_ignore_step(
@@ -388,6 +399,7 @@ async def test_time_window_ignore_step(
     mock_ignore.assert_called_once_with(hass, DOMAIN, flow.issue_id, True)
     assert result["type"] == "abort"
     assert result["reason"] == "issue_ignored"
+    assert result["reason"] in _abort_strings("time_window_max_warning")
 
 
 async def test_async_create_fix_flow_matches_time_window_issue(
@@ -400,27 +412,6 @@ async def test_async_create_fix_flow_matches_time_window_issue(
         {"entry_id": "abc123"},
     )
     assert isinstance(flow, TimeWindowMaxRepairFlow)
-
-
-COMPONENT_DIR = Path(__file__).parents[1] / "custom_components" / "blitzortung"
-
-
-@pytest.mark.parametrize(
-    ("issue_key", "abort_reasons"),
-    [
-        ("max_tracked_lightnings_warning", {"entry_not_found", "issue_ignored"}),
-        ("radius_max_warning", {"entry_not_found"}),
-        ("time_window_max_warning", {"entry_not_found", "issue_ignored"}),
-    ],
-)
-def test_fix_flow_abort_reasons_have_translations(
-    issue_key: str, abort_reasons: set[str]
-) -> None:
-    """Test every abort reason a fix flow can return has a string for its issue."""
-    strings = json.loads((COMPONENT_DIR / "strings.json").read_text())
-    aborts = strings["issues"][issue_key]["fix_flow"]["abort"]
-
-    assert abort_reasons <= aborts.keys()
 
 
 def test_english_translation_matches_strings() -> None:

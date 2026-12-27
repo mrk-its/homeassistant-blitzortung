@@ -85,24 +85,6 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     return True
 
 
-def _async_delete_max_tracked_issue(hass: HomeAssistant, entry_id: str) -> None:
-    """Delete the max tracked lightnings issue if it exists."""
-    issue_id = f"max_tracked_lightnings_warning_{entry_id}"
-    ir.async_delete_issue(hass, DOMAIN, issue_id)
-
-
-def _async_delete_radius_max_issue(hass: HomeAssistant, entry_id: str) -> None:
-    """Delete the radius max issue if it exists."""
-    issue_id = f"radius_max_warning_{entry_id}"
-    ir.async_delete_issue(hass, DOMAIN, issue_id)
-
-
-def _async_delete_time_window_max_issue(hass: HomeAssistant, entry_id: str) -> None:
-    """Delete the time window max issue if it exists."""
-    issue_id = f"time_window_max_warning_{entry_id}"
-    ir.async_delete_issue(hass, DOMAIN, issue_id)
-
-
 async def async_setup_entry(  # noqa: PLR0912
     hass: HomeAssistant, config_entry: BlitzortungConfigEntry
 ) -> bool:
@@ -124,6 +106,7 @@ async def async_setup_entry(  # noqa: PLR0912
     max_tracked_lightnings = config_entry.options[CONF_MAX_TRACKED_LIGHTNINGS]
     time_window_seconds = config_entry.options[CONF_TIME_WINDOW] * 60
 
+    tracked_issue_id = f"max_tracked_lightnings_warning_{config_entry.entry_id}"
     if max_tracked_lightnings > MAX_TRACKED_LIGHTNINGS_WARNING:
         _LOGGER.warning(
             "Large number of tracked lightnings: %s, it may lead to "
@@ -134,7 +117,7 @@ async def async_setup_entry(  # noqa: PLR0912
         ir.async_create_issue(
             hass,
             DOMAIN,
-            f"max_tracked_lightnings_warning_{config_entry.entry_id}",
+            tracked_issue_id,
             is_fixable=True,
             severity=ir.IssueSeverity.WARNING,
             translation_key="max_tracked_lightnings_warning",
@@ -147,10 +130,10 @@ async def async_setup_entry(  # noqa: PLR0912
             config_entry_id=config_entry.entry_id,
         )
     else:
-        _async_delete_max_tracked_issue(hass, config_entry.entry_id)
+        ir.async_delete_issue(hass, DOMAIN, tracked_issue_id)
 
+    radius_issue_id = f"radius_max_warning_{config_entry.entry_id}"
     if radius > max_radius:
-        radius_issue_id = f"radius_max_warning_{config_entry.entry_id}"
         ir.async_create_issue(
             hass,
             DOMAIN,
@@ -169,7 +152,7 @@ async def async_setup_entry(  # noqa: PLR0912
         )
         ir.async_ignore_issue(hass, DOMAIN, radius_issue_id, False)
     else:
-        _async_delete_radius_max_issue(hass, config_entry.entry_id)
+        ir.async_delete_issue(hass, DOMAIN, radius_issue_id)
 
     # The stored value can predate the current cap and stays until the user
     # confirms the repair issue; the subscriptions must stay bounded meanwhile.
@@ -179,11 +162,12 @@ async def async_setup_entry(  # noqa: PLR0912
         )
         radius = max_radius
 
+    time_window_issue_id = f"time_window_max_warning_{config_entry.entry_id}"
     if time_window_seconds // 60 > TIME_WINDOW_MAX:
         ir.async_create_issue(
             hass,
             DOMAIN,
-            f"time_window_max_warning_{config_entry.entry_id}",
+            time_window_issue_id,
             is_fixable=True,
             severity=ir.IssueSeverity.WARNING,
             translation_key="time_window_max_warning",
@@ -196,7 +180,7 @@ async def async_setup_entry(  # noqa: PLR0912
             config_entry_id=config_entry.entry_id,
         )
     else:
-        _async_delete_time_window_max_issue(hass, config_entry.entry_id)
+        ir.async_delete_issue(hass, DOMAIN, time_window_issue_id)
 
     if location_entity is not None:
         coordinates = get_coordinates_from_entity(hass, location_entity)
