@@ -1,0 +1,165 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Seleciona o tipo de configuração da integração Blitzortung.\n\nOs dados desta integração vêm de um servidor MQTT público mantido especificamente para este projeto. Mantê-lo online custa dinheiro todos os meses, por isso, se a integração te for útil, considera apoiar a manutenção do servidor em [buymeacoffee.com/emrk]({donate_url}).",
+        "data": {
+          "config_type": "Tipo de configuração"
+        },
+        "data_description": {
+          "config_type": "A integração pode ser configurada com coordenadas fixas ou seguir a entidade de localização."
+        }
+      },
+      "entity": {
+        "data": {
+          "location_entity": "Entidade de localização"
+        },
+        "data_description": {
+          "location_entity": "A entidade `device_tracker`, `person` ou `zone` cuja localização a integração vai usar."
+        }
+      },
+      "coordinates": {
+        "data": {
+          "name": "Nome da instância da integração",
+          "location": "Localização"
+        },
+        "data_description": {
+          "name": "O nome que a integração vai usar para esta configuração.",
+          "location": "A localização para a qual os relâmpagos vão ser detetados."
+        }
+      },
+      "reconfigure": {
+        "description": "Atualizar a configuração de {name}.",
+        "data": {
+          "location": "Localização"
+        },
+        "data_description": {
+          "location": "A localização para a qual os relâmpagos vão ser detetados."
+        }
+      }
+    },
+    "error": {
+      "entity_without_unique_id": "A entidade selecionada não tem um identificador único; usa uma entidade diferente.",
+      "entity_without_coordinates": "A entidade selecionada não fornece coordenadas."
+    },
+    "abort": {
+      "already_configured": "O serviço já está configurado",
+      "reconfigure_successful": "A reconfiguração foi concluída com sucesso",
+      "reconfigure_not_supported": "A reconfiguração não é suportada em entradas configuradas com uma entidade."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opções do Blitzortung",
+        "data": {
+          "radius": "Raio de deteção de relâmpagos",
+          "time_window": "Janela de tempo",
+          "max_tracked_lightnings": "Número máximo de relâmpagos"
+        },
+        "data_description": {
+          "radius": "Raio do círculo dentro do qual os relâmpagos vão ser detetados.",
+          "time_window": "Tempo de vida dos relâmpagos seguidos, em minutos.",
+          "max_tracked_lightnings": "Número máximo de relâmpagos seguidos. Define 0 para não criar entidades de relâmpagos (os sensores continuam a funcionar)."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "mqtt_connect_not_ready": {
+      "message": "Falha ao ligar ao servidor MQTT do Blitzortung: {error}"
+    },
+    "no_coordinates_from_entity": {
+      "message": "A entidade {location_entity} não fornece coordenadas."
+    }
+  },
+  "selector": {
+    "config_type": {
+      "options": {
+        "entity": "Entidade de localização",
+        "coordinates": "Coordenadas"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "azimuth": {
+        "name": "Azimute do relâmpago",
+        "state_attributes": {
+          "lat": {
+            "name": "Latitude"
+          },
+          "lon": {
+            "name": "Longitude"
+          }
+        }
+      },
+      "counter": {
+        "name": "Contador de relâmpagos"
+      },
+      "distance": {
+        "name": "Distância do relâmpago",
+        "state_attributes": {
+          "lat": {
+            "name": "Latitude"
+          },
+          "lon": {
+            "name": "Longitude"
+          }
+        }
+      }
+    }
+  },
+  "issues": {
+    "max_tracked_lightnings_warning": {
+      "fix_flow": {
+        "step": {
+          "init": {
+            "description": "Um número elevado de relâmpagos seguidos ({tracked_lightnings}) pode levar a um maior uso de memória, a uma interface instável ou a um crescimento descontrolado da base de dados.\n\nEscolhe se queres reduzir o número de relâmpagos seguidos ou ignorar o problema. Também podes alterar tu o número de relâmpagos seguidos nas opções da entrada de configuração.",
+            "menu_options": {
+              "confirm": "Reduzir para {max_tracked_lightnings}",
+              "ignore": "Ignorar"
+            }
+          }
+        },
+        "abort": {
+          "issue_ignored": "Problema ignorado",
+          "entry_not_found": "A entrada de configuração já não existe."
+        }
+      },
+      "title": "{name}: número elevado de relâmpagos seguidos"
+    },
+    "radius_max_warning": {
+      "fix_flow": {
+        "step": {
+          "confirm": {
+            "description": "O raio de deteção de relâmpagos configurado ({radius}) excede o máximo de {radius_max}. Os dados desta integração vêm de um servidor MQTT público cujos custos aumentam com a área que cada utilizador subscreve. Para manter o serviço sustentável, o raio máximo foi reduzido para {radius_max}.\n\nSubmete para reduzir o raio para {radius_max}, ou altera-o tu nas opções da entrada de configuração. Este problema não pode ser ignorado e volta a aparecer depois de cada reinício até o raio ser de {radius_max} ou menos.\n\nSe quiseres ajudar a cobrir os custos do servidor, podes apoiar o projeto em [buymeacoffee.com/emrk]({donate_url}).",
+            "submit": "Reduzir o raio"
+          }
+        },
+        "abort": {
+          "entry_not_found": "A entrada de configuração já não existe."
+        }
+      },
+      "title": "{name}: raio de deteção de relâmpagos elevado"
+    },
+    "time_window_max_warning": {
+      "fix_flow": {
+        "step": {
+          "init": {
+            "description": "Uma janela de tempo grande ({time_window}) pode levar a um maior uso de memória, a uma interface instável ou a um crescimento descontrolado da base de dados.\n\nEscolhe se queres reduzir a janela de tempo ou ignorar este problema. Também podes alterar tu a janela de tempo nas opções da entrada de configuração.",
+            "menu_options": {
+              "confirm": "Reduzir para {time_window_max}",
+              "ignore": "Ignorar"
+            }
+          }
+        },
+        "abort": {
+          "issue_ignored": "Problema ignorado",
+          "entry_not_found": "A entrada de configuração já não existe."
+        }
+      },
+      "title": "{name}: janela de tempo grande"
+    }
+  }
+}
