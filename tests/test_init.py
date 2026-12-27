@@ -1032,39 +1032,6 @@ async def test_max_tracked_lightnings_below_threshold_no_issue(
     assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
 
 
-async def test_max_tracked_lightnings_issue_deleted_on_unload(
-    hass: HomeAssistant,
-    mock_mqtt: MagicMock,
-) -> None:
-    """Test repair issue is deleted when config entry is unloaded."""
-    entry = MockConfigEntry(
-        domain=DOMAIN,
-        data={
-            CONF_NAME: "Test Location",
-            CONF_LATITUDE: 50.0,
-            CONF_LONGITUDE: 10.0,
-            CONF_CONFIG_TYPE: CONFIG_TYPE_COORDINATES,
-        },
-        unique_id="50.0-10.0-unload",
-        version=6,
-        options={
-            CONF_RADIUS: 100,
-            CONF_MAX_TRACKED_LIGHTNINGS: 600,
-            CONF_TIME_WINDOW: 10,
-        },
-    )
-    entry.add_to_hass(hass)
-
-    await hass.config_entries.async_setup(entry.entry_id)
-    await hass.async_block_till_done()
-    issue_id = f"max_tracked_lightnings_warning_{entry.entry_id}"
-    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is not None
-
-    await hass.config_entries.async_unload(entry.entry_id)
-    await hass.async_block_till_done()
-    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
-
-
 async def test_max_tracked_lightnings_issue_deleted_when_options_reduced(
     hass: HomeAssistant,
     mock_mqtt: MagicMock,
@@ -1414,39 +1381,6 @@ async def test_radius_below_max_no_issue(
     assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
 
 
-async def test_radius_issue_deleted_on_unload(
-    hass: HomeAssistant,
-    mock_mqtt: MagicMock,
-) -> None:
-    """Test repair issue is deleted when config entry is unloaded."""
-    entry = MockConfigEntry(
-        domain=DOMAIN,
-        data={
-            CONF_NAME: "Test Location",
-            CONF_LATITUDE: 50.0,
-            CONF_LONGITUDE: 10.0,
-            CONF_CONFIG_TYPE: CONFIG_TYPE_COORDINATES,
-        },
-        unique_id="50.0-10.0-radius-unload",
-        version=6,
-        options={
-            CONF_RADIUS: RADIUS_MAX + 1000,
-            CONF_MAX_TRACKED_LIGHTNINGS: 100,
-            CONF_TIME_WINDOW: 10,
-        },
-    )
-    entry.add_to_hass(hass)
-
-    await hass.config_entries.async_setup(entry.entry_id)
-    await hass.async_block_till_done()
-    issue_id = f"radius_max_warning_{entry.entry_id}"
-    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is not None
-
-    await hass.config_entries.async_unload(entry.entry_id)
-    await hass.async_block_till_done()
-    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
-
-
 async def test_radius_issue_deleted_when_options_reduced(
     hass: HomeAssistant,
     mock_mqtt: MagicMock,
@@ -1561,39 +1495,6 @@ async def test_time_window_below_max_no_issue(
     assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
 
 
-async def test_time_window_issue_deleted_on_unload(
-    hass: HomeAssistant,
-    mock_mqtt: MagicMock,
-) -> None:
-    """Test repair issue is deleted when config entry is unloaded."""
-    entry = MockConfigEntry(
-        domain=DOMAIN,
-        data={
-            CONF_NAME: "Test Location",
-            CONF_LATITUDE: 50.0,
-            CONF_LONGITUDE: 10.0,
-            CONF_CONFIG_TYPE: CONFIG_TYPE_COORDINATES,
-        },
-        unique_id="50.0-10.0-time-window-unload",
-        version=6,
-        options={
-            CONF_RADIUS: 100,
-            CONF_MAX_TRACKED_LIGHTNINGS: 100,
-            CONF_TIME_WINDOW: TIME_WINDOW_MAX + 100,
-        },
-    )
-    entry.add_to_hass(hass)
-
-    await hass.config_entries.async_setup(entry.entry_id)
-    await hass.async_block_till_done()
-    issue_id = f"time_window_max_warning_{entry.entry_id}"
-    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is not None
-
-    await hass.config_entries.async_unload(entry.entry_id)
-    await hass.async_block_till_done()
-    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
-
-
 async def test_time_window_issue_deleted_when_options_reduced(
     hass: HomeAssistant,
     mock_mqtt: MagicMock,
@@ -1633,4 +1534,168 @@ async def test_time_window_issue_deleted_when_options_reduced(
     await hass.async_block_till_done()
 
     assert entry.state is ConfigEntryState.LOADED
+    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None
+
+
+@pytest.mark.parametrize(
+    ("issue_key", "option", "value"),
+    [
+        ("max_tracked_lightnings_warning", CONF_MAX_TRACKED_LIGHTNINGS, 600),
+        ("radius_max_warning", CONF_RADIUS, RADIUS_MAX + 1000),
+        ("time_window_max_warning", CONF_TIME_WINDOW, TIME_WINDOW_MAX + 100),
+    ],
+)
+async def test_issue_linked_to_entry_and_survives_unload_and_reload(
+    hass: HomeAssistant,
+    mock_mqtt: MagicMock,
+    issue_key: str,
+    option: str,
+    value: int,
+) -> None:
+    """Test the issue is linked to its entry and kept across unload and reload."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={
+            CONF_NAME: "Test Location",
+            CONF_LATITUDE: 50.0,
+            CONF_LONGITUDE: 10.0,
+            CONF_CONFIG_TYPE: CONFIG_TYPE_COORDINATES,
+        },
+        unique_id="50.0-10.0-issue-survives",
+        version=6,
+        options={
+            CONF_RADIUS: 100,
+            CONF_MAX_TRACKED_LIGHTNINGS: 100,
+            CONF_TIME_WINDOW: 10,
+            option: value,
+        },
+    )
+    entry.add_to_hass(hass)
+
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    issue_id = f"{issue_key}_{entry.entry_id}"
+    issue = ir.async_get(hass).async_get_issue(DOMAIN, issue_id)
+    assert issue is not None
+    assert issue.config_entry_id == entry.entry_id
+
+    await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.NOT_LOADED
+    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is not None
+
+    await hass.config_entries.async_reload(entry.entry_id)
+    await hass.async_block_till_done()
+    assert entry.state is ConfigEntryState.LOADED
+    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is not None
+
+
+@pytest.mark.parametrize(
+    ("issue_key", "option", "value", "new_value", "placeholder"),
+    [
+        (
+            "max_tracked_lightnings_warning",
+            CONF_MAX_TRACKED_LIGHTNINGS,
+            600,
+            700,
+            "tracked_lightnings",
+        ),
+        (
+            "time_window_max_warning",
+            CONF_TIME_WINDOW,
+            TIME_WINDOW_MAX + 100,
+            TIME_WINDOW_MAX + 200,
+            "time_window",
+        ),
+    ],
+)
+async def test_ignored_issue_stays_ignored_after_options_update(
+    hass: HomeAssistant,
+    mock_mqtt: MagicMock,
+    issue_key: str,
+    option: str,
+    value: int,
+    new_value: int,
+    placeholder: str,
+) -> None:
+    """Test the reload triggered by an options update keeps the ignore choice."""
+    base_options = {
+        CONF_RADIUS: 100,
+        CONF_MAX_TRACKED_LIGHTNINGS: 100,
+        CONF_TIME_WINDOW: 10,
+    }
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={
+            CONF_NAME: "Test Location",
+            CONF_LATITUDE: 50.0,
+            CONF_LONGITUDE: 10.0,
+            CONF_CONFIG_TYPE: CONFIG_TYPE_COORDINATES,
+        },
+        unique_id="50.0-10.0-issue-ignored",
+        version=6,
+        options={**base_options, option: value},
+    )
+    entry.add_to_hass(hass)
+
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    issue_id = f"{issue_key}_{entry.entry_id}"
+    ir.async_ignore_issue(hass, DOMAIN, issue_id, True)
+
+    hass.config_entries.async_update_entry(
+        entry, options={**base_options, option: new_value}
+    )
+    await hass.async_block_till_done()
+
+    assert entry.state is ConfigEntryState.LOADED
+    issue = ir.async_get(hass).async_get_issue(DOMAIN, issue_id)
+    assert issue is not None
+    # Proves the issue was re-created by the reload, not just left untouched.
+    assert issue.translation_placeholders[placeholder] == str(new_value)
+    assert issue.dismissed_version is not None
+
+
+@pytest.mark.parametrize(
+    ("issue_key", "option", "value"),
+    [
+        ("max_tracked_lightnings_warning", CONF_MAX_TRACKED_LIGHTNINGS, 600),
+        ("radius_max_warning", CONF_RADIUS, RADIUS_MAX + 1000),
+        ("time_window_max_warning", CONF_TIME_WINDOW, TIME_WINDOW_MAX + 100),
+    ],
+)
+async def test_issue_removed_with_entry(
+    hass: HomeAssistant,
+    mock_mqtt: MagicMock,
+    issue_key: str,
+    option: str,
+    value: int,
+) -> None:
+    """Test removing the config entry removes its linked issue."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={
+            CONF_NAME: "Test Location",
+            CONF_LATITUDE: 50.0,
+            CONF_LONGITUDE: 10.0,
+            CONF_CONFIG_TYPE: CONFIG_TYPE_COORDINATES,
+        },
+        unique_id="50.0-10.0-issue-removed",
+        version=6,
+        options={
+            CONF_RADIUS: 100,
+            CONF_MAX_TRACKED_LIGHTNINGS: 100,
+            CONF_TIME_WINDOW: 10,
+            option: value,
+        },
+    )
+    entry.add_to_hass(hass)
+
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    issue_id = f"{issue_key}_{entry.entry_id}"
+    assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is not None
+
+    await hass.config_entries.async_remove(entry.entry_id)
+    await hass.async_block_till_done()
     assert ir.async_get(hass).async_get_issue(DOMAIN, issue_id) is None

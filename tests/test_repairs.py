@@ -1,7 +1,10 @@
 """Tests for the Blitzortung repairs platform."""
 
+import json
+from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+import pytest
 from homeassistant.components.repairs import repairs_flow_manager
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_LATITUDE, CONF_LONGITUDE, CONF_NAME
@@ -397,3 +400,32 @@ async def test_async_create_fix_flow_matches_time_window_issue(
         {"entry_id": "abc123"},
     )
     assert isinstance(flow, TimeWindowMaxRepairFlow)
+
+
+COMPONENT_DIR = Path(__file__).parents[1] / "custom_components" / "blitzortung"
+
+
+@pytest.mark.parametrize(
+    ("issue_key", "abort_reasons"),
+    [
+        ("max_tracked_lightnings_warning", {"entry_not_found", "issue_ignored"}),
+        ("radius_max_warning", {"entry_not_found"}),
+        ("time_window_max_warning", {"entry_not_found", "issue_ignored"}),
+    ],
+)
+def test_fix_flow_abort_reasons_have_translations(
+    issue_key: str, abort_reasons: set[str]
+) -> None:
+    """Test every abort reason a fix flow can return has a string for its issue."""
+    strings = json.loads((COMPONENT_DIR / "strings.json").read_text())
+    aborts = strings["issues"][issue_key]["fix_flow"]["abort"]
+
+    assert abort_reasons <= aborts.keys()
+
+
+def test_english_translation_matches_strings() -> None:
+    """Test translations/en.json carries the same issue strings as strings.json."""
+    strings = json.loads((COMPONENT_DIR / "strings.json").read_text())
+    english = json.loads((COMPONENT_DIR / "translations" / "en.json").read_text())
+
+    assert english["issues"] == strings["issues"]
