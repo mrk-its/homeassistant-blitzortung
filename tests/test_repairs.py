@@ -1,5 +1,7 @@
 """Tests for the Blitzortung repairs platform."""
 
+import json
+from pathlib import Path
 from unittest.mock import MagicMock, patch
 
 from homeassistant.components.repairs import repairs_flow_manager
@@ -29,6 +31,14 @@ from custom_components.blitzortung.repairs import (
     TimeWindowMaxRepairFlow,
     async_create_fix_flow,
 )
+
+COMPONENT_DIR = Path(__file__).parents[1] / "custom_components" / "blitzortung"
+
+
+def _abort_strings(issue_key: str) -> dict[str, str]:
+    """Return the fix-flow abort strings declared for an issue in strings.json."""
+    strings = json.loads((COMPONENT_DIR / "strings.json").read_text())
+    return strings["issues"][issue_key]["fix_flow"]["abort"]
 
 
 async def _setup_flow(
@@ -114,6 +124,7 @@ async def test_confirm_step_unknown_entry(
     result = await flow.async_step_confirm(user_input={})
     assert result["type"] == "abort"
     assert result["reason"] == "entry_not_found"
+    assert result["reason"] in _abort_strings("max_tracked_lightnings_warning")
 
 
 async def test_ignore_step(
@@ -133,6 +144,7 @@ async def test_ignore_step(
     mock_ignore.assert_called_once_with(hass, DOMAIN, flow.issue_id, True)
     assert result["type"] == "abort"
     assert result["reason"] == "issue_ignored"
+    assert result["reason"] in _abort_strings("max_tracked_lightnings_warning")
 
 
 async def test_async_create_fix_flow_matches_warning_issue(
@@ -243,6 +255,7 @@ async def test_radius_confirm_step_unknown_entry(
     result = await flow.async_step_confirm(user_input={})
     assert result["type"] == "abort"
     assert result["reason"] == "entry_not_found"
+    assert result["reason"] in _abort_strings("radius_max_warning")
 
 
 async def test_async_create_fix_flow_matches_radius_issue(
@@ -351,6 +364,7 @@ async def test_time_window_confirm_step_unknown_entry(
     result = await flow.async_step_confirm(user_input={})
     assert result["type"] == "abort"
     assert result["reason"] == "entry_not_found"
+    assert result["reason"] in _abort_strings("time_window_max_warning")
 
 
 async def test_time_window_ignore_step(
@@ -385,6 +399,7 @@ async def test_time_window_ignore_step(
     mock_ignore.assert_called_once_with(hass, DOMAIN, flow.issue_id, True)
     assert result["type"] == "abort"
     assert result["reason"] == "issue_ignored"
+    assert result["reason"] in _abort_strings("time_window_max_warning")
 
 
 async def test_async_create_fix_flow_matches_time_window_issue(
@@ -397,3 +412,11 @@ async def test_async_create_fix_flow_matches_time_window_issue(
         {"entry_id": "abc123"},
     )
     assert isinstance(flow, TimeWindowMaxRepairFlow)
+
+
+def test_english_translation_matches_strings() -> None:
+    """Test translations/en.json carries the same issue strings as strings.json."""
+    strings = json.loads((COMPONENT_DIR / "strings.json").read_text())
+    english = json.loads((COMPONENT_DIR / "translations" / "en.json").read_text())
+
+    assert english["issues"] == strings["issues"]

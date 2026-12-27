@@ -123,7 +123,8 @@
           }
         },
         "abort": {
-          "issue_ignored": "Problem zanemaren"
+          "issue_ignored": "Problem zanemaren",
+          "entry_not_found": "Konfiguracijska stavka vi\u0161e ne postoji."
         }
       },
       "title": "{name}: velik broj pra\u0107enih gromova"
@@ -135,6 +136,9 @@
             "description": "Konfigurirani radijus otkrivanja gromova ({radius}) prema\u0161uje maksimum od {radius_max}. Podatke za ovu integraciju isporu\u010duje javni MQTT poslu\u017eitelj \u010diji tro\u0161kovi rada rastu s povr\u0161inom na koju se pojedini korisnik pretplati. Kako bi usluga ostala odr\u017eiva, najve\u0107i radijus smanjen je na {radius_max}.\n\nPo\u0161aljite za smanjenje radijusa na {radius_max} ili ga sami promijenite u opcijama konfiguracije. Ovaj se problem ne mo\u017ee zanemariti i vra\u0107at \u0107e se nakon svakog ponovnog pokretanja dok radijus ne bude {radius_max} ili manji.\n\nAko \u017eelite pomo\u0107i u pokrivanju tro\u0161kova poslu\u017eitelja, projekt mo\u017eete podr\u017eati na [buymeacoffee.com/emrk]({donate_url}).",
             "submit": "Smanji radijus"
           }
+        },
+        "abort": {
+          "entry_not_found": "Konfiguracijska stavka vi\u0161e ne postoji."
         }
       },
       "title": "{name}: veliki radijus otkrivanja gromova"
@@ -151,7 +155,8 @@
           }
         },
         "abort": {
-          "issue_ignored": "Problem zanemaren"
+          "issue_ignored": "Problem zanemaren",
+          "entry_not_found": "Konfiguracijska stavka vi\u0161e ne postoji."
         }
       },
       "title": "{name}: veliki vremenski period"
