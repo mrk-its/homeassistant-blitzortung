@@ -1,0 +1,123 @@
+# serializer version: 1
+# name: test_diagnostics[mock_config_entry_coordinates-secrets0]
+  dict({
+    'config_entry': dict({
+      'created_at': '2026-01-01T00:00:00+00:00',
+      'data': dict({
+        'config_type': 'coordinates',
+        'latitude': '**REDACTED**',
+        'longitude': '**REDACTED**',
+        'name': '**REDACTED**',
+      }),
+      'disabled_by': None,
+      'discovery_keys': dict({
+      }),
+      'domain': 'blitzortung',
+      'minor_version': 1,
+      'modified_at': '2026-01-01T00:00:00+00:00',
+      'options': dict({
+        'max_tracked_lightnings': 600,
+        'radius': 100,
+        'time_window': 10,
+      }),
+      'pref_disable_new_entities': False,
+      'pref_disable_polling': False,
+      'source': 'user',
+      'subentries': list([
+      ]),
+      'title': '**REDACTED**',
+      'unique_id': '**REDACTED**',
+      'version': 6,
+    }),
+    'coordinator': dict({
+      'connected': True,
+      'geohash_subscriptions': 9,
+      'geohash_tiles': 9,
+      'inactive': True,
+      'last_strike': '2023-11-14T22:13:20+00:00',
+      'max_tracked_lightnings': 600,
+      'radius': 100,
+      'requested_radius': 100,
+      'sensors': 3,
+      'server_stats': False,
+      'time_window_seconds': 600,
+    }),
+  })
+# ---
+# name: test_diagnostics[mock_config_entry_location_entity-secrets1]
+  dict({
+    'config_entry': dict({
+      'created_at': '2026-01-01T00:00:00+00:00',
+      'data': dict({
+        'config_type': 'entity',
+        'location_entity': '**REDACTED**',
+        'name': '**REDACTED**',
+      }),
+      'disabled_by': None,
+      'discovery_keys': dict({
+      }),
+      'domain': 'blitzortung',
+      'minor_version': 1,
+      'modified_at': '2026-01-01T00:00:00+00:00',
+      'options': dict({
+        'max_tracked_lightnings': 600,
+        'radius': 100,
+        'time_window': 10,
+      }),
+      'pref_disable_new_entities': False,
+      'pref_disable_polling': False,
+      'source': 'user',
+      'subentries': list([
+      ]),
+      'title': '**REDACTED**',
+      'unique_id': '**REDACTED**',
+      'version': 6,
+    }),
+    'coordinator': dict({
+      'connected': True,
+      'geohash_subscriptions': 9,
+      'geohash_tiles': 9,
+      'inactive': True,
+      'last_strike': '2023-11-14T22:13:20+00:00',
+      'max_tracked_lightnings': 600,
+      'radius': 100,
+      'requested_radius': 100,
+      'sensors': 3,
+      'server_stats': False,
+      'time_window_seconds': 600,
+    }),
+  })
+# ---
+# name: test_diagnostics_disabled_entry
+  dict({
+    'config_entry': dict({
+      'created_at': '2026-01-01T00:00:00+00:00',
+      'data': dict({
+        'config_type': 'coordinates',
+        'latitude': '**REDACTED**',
+        'longitude': '**REDACTED**',
+        'name': '**REDACTED**',
+      }),
+      'disabled_by': 'user',
+      'discovery_keys': dict({
+      }),
+      'domain': 'blitzortung',
+      'minor_version': 1,
+      'modified_at': '2026-01-01T00:00:00+00:00',
+      'options': dict({
+        'max_tracked_lightnings': 600,
+        'radius': 100,
+        'time_window': 10,
+      }),
+      'pref_disable_new_entities': False,
+      'pref_disable_polling': False,
+      'source': 'user',
+      'subentries': list([
+      ]),
+      'title': '**REDACTED**',
+      'unique_id': '**REDACTED**',
+      'version': 6,
+    }),
+    'coordinator': None,
+  })
+# ---
