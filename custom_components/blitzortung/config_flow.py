@@ -245,8 +245,11 @@ class BlitzortungConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             location: dict[str, Any] = user_input[CONF_LOCATION]
             unique_id = f"{location[CONF_LATITUDE]}-{location[CONF_LONGITUDE]}"
-            await self.async_set_unique_id(unique_id)
-            self._abort_if_unique_id_configured(reload_on_update=False)
+            # The check would match the entry being reconfigured and abort
+            # when the location is submitted unchanged.
+            if unique_id != entry.unique_id:
+                await self.async_set_unique_id(unique_id)
+                self._abort_if_unique_id_configured(reload_on_update=False)
             return self.async_update_and_abort(
                 entry,
                 unique_id=unique_id,
