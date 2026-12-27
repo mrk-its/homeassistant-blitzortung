@@ -230,8 +230,7 @@ async def async_setup_entry(  # noqa: PLR0912
 
     await hass.config_entries.async_forward_entry_setups(config_entry, PLATFORMS)
 
-    if not config_entry.update_listeners:
-        config_entry.add_update_listener(async_update_options)
+    config_entry.async_on_unload(config_entry.add_update_listener(async_update_options))
 
     return True
 
@@ -248,10 +247,18 @@ async def async_unload_entry(
     hass: HomeAssistant, config_entry: BlitzortungConfigEntry
 ) -> bool:
     """Unload a config entry."""
-    await config_entry.runtime_data.disconnect()
+    coordinator = config_entry.runtime_data
+    # The connection stays open until the platforms are gone, so a strike
+    # arriving meanwhile must not reach entities that are being removed.
+    coordinator.unloading = True
+    if not await hass.config_entries.async_unload_platforms(config_entry, PLATFORMS):
+        coordinator.unloading = False
+        return False
+
+    await coordinator.disconnect()
     _LOGGER.debug("Disconnected")
 
-    return await hass.config_entries.async_unload_platforms(config_entry, PLATFORMS)
+    return True
 
 
 async def async_migrate_entry(
@@ -626,6 +633,8 @@ class BlitzortungCoordinator:
 
     async def on_mqtt_message(self, message: Message, *args: Any) -> None:  # noqa: ARG002
         """Handle incoming MQTT messages."""
+        if self.unloading:
+            return
         for cb in self.callbacks:
             cb(message)
         if message.topic.startswith(f"{BINARY_TOPIC_PREFIX}/"):
@@ -682,5 +691,7 @@ class BlitzortungCoordinator:
 
     async def _tick(self, *args: Any) -> None:  # noqa: ARG002
         """Call registered callbacks on each tick."""
+        if self.unloading:
+            return
         for cb in self.on_tick_callbacks:
             cb()
