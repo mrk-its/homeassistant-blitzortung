@@ -2,6 +2,9 @@
   "domain": "blitzortung",
   "name": "Blitzortung",
   "after_dependencies": [],
+  "categories": [
+    "weather_alerts"
+  ],
   "codeowners": [
     "@mrk-its"
   ],
