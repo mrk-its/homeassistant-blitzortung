@@ -474,6 +474,88 @@ async def test_async_unload_entry(
     await hass.async_block_till_done()
 
     assert mock_config_entry_coordinates.state is ConfigEntryState.NOT_LOADED
+    mock_mqtt.return_value.async_disconnect.assert_awaited_once()
+    assert mock_config_entry_coordinates.update_listeners == []
+
+
+async def test_async_unload_entry_platforms_fail(
+    hass: HomeAssistant,
+    mock_config_entry_coordinates: MockConfigEntry,
+    mock_mqtt: MagicMock,
+) -> None:
+    """Test that a failed platform unload leaves the connection open."""
+    await hass.config_entries.async_setup(mock_config_entry_coordinates.entry_id)
+    await hass.async_block_till_done()
+
+    with patch.object(
+        hass.config_entries, "async_unload_platforms", return_value=False
+    ):
+        await hass.config_entries.async_unload(mock_config_entry_coordinates.entry_id)
+        await hass.async_block_till_done()
+
+    assert mock_config_entry_coordinates.state is ConfigEntryState.FAILED_UNLOAD
+    mock_mqtt.return_value.async_disconnect.assert_not_awaited()
+    assert mock_config_entry_coordinates.runtime_data.unloading is False
+
+    # The entry stays set up, so its tick timer has to be stopped by hand.
+    await mock_config_entry_coordinates.runtime_data.disconnect()
+
+
+async def test_reload_keeps_single_update_listener(
+    hass: HomeAssistant,
+    mock_config_entry_coordinates: MockConfigEntry,
+    mock_mqtt: MagicMock,
+) -> None:
+    """Test that reloading does not accumulate update listeners."""
+    await hass.config_entries.async_setup(mock_config_entry_coordinates.entry_id)
+    await hass.async_block_till_done()
+
+    await hass.config_entries.async_reload(mock_config_entry_coordinates.entry_id)
+    await hass.async_block_till_done()
+
+    assert mock_config_entry_coordinates.state is ConfigEntryState.LOADED
+    assert len(mock_config_entry_coordinates.update_listeners) == 1
+
+
+async def test_async_unload_entry_marks_unloading_before_platforms(
+    hass: HomeAssistant,
+    mock_config_entry_coordinates: MockConfigEntry,
+    mock_mqtt: MagicMock,
+) -> None:
+    """Test that the coordinator stops feeding entities before they are removed."""
+    await hass.config_entries.async_setup(mock_config_entry_coordinates.entry_id)
+    await hass.async_block_till_done()
+    coordinator = mock_config_entry_coordinates.runtime_data
+    unload_platforms = hass.config_entries.async_unload_platforms
+    unloading_seen = []
+
+    async def record_and_unload(*args: Any) -> bool:
+        unloading_seen.append(coordinator.unloading)
+        return await unload_platforms(*args)
+
+    with patch.object(
+        hass.config_entries, "async_unload_platforms", side_effect=record_and_unload
+    ):
+        await hass.config_entries.async_unload(mock_config_entry_coordinates.entry_id)
+        await hass.async_block_till_done()
+
+    assert unloading_seen == [True]
+
+
+async def test_callbacks_skipped_when_unloading(hass: HomeAssistant) -> None:
+    """Test that messages and ticks are dropped while the entry is unloading."""
+    coordinator = BlitzortungCoordinator(hass, 50.0, 10.0, None, 100, 100, 600, False)
+    receiver = MagicMock()
+    on_tick = MagicMock()
+    coordinator.register_message_receiver(receiver)
+    coordinator.register_on_tick(on_tick)
+    coordinator.unloading = True
+
+    await coordinator.on_mqtt_message(MagicMock())
+    await coordinator._tick()
+
+    receiver.assert_not_called()
+    on_tick.assert_not_called()
 
 
 def test_on_connection_change_updates_sensors(
