@@ -1,31 +1,37 @@
 name: PR Labels
 
-permissions:
-  contents: read
-
 on:
   pull_request:
     types:
       - opened
+      - reopened
       - labeled
       - unlabeled
       - synchronize
   workflow_call:
 
+permissions: {}
+
 jobs:
   pr_labels:
-    name: Verify label
+    name: Verify
+    permissions: {}
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pull-requests: read
     steps:
       - name: Verify PR has a valid label
-        uses: jesusvasquez333/verify-pr-label-action@657d111bbbe13e22bbd55870f1813c699bde1401  # v1.4.0
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
         with:
-          pull-request-number: "${{ github.event.pull_request.number }}"
-          github-token: "${{ secrets.GITHUB_TOKEN }}"
-          valid-labels: >-
-            breaking-change, bugfix, documentation, enhancement, tests,
-            refactor, performance, new-feature, maintenance, ci, dependencies
-          disable-reviews: true
+          script: |
+            const validLabels = [
+              "breaking-change", "bugfix", "documentation", "enhancement",
+              "refactor", "performance", "new-feature", "maintenance", "ci",
+              "dependencies", "tests"
+            ];
+            const labels = context.payload.pull_request.labels.map(
+              ({ name }) => name,
+            );
+            if (!labels.some((label) => validLabels.includes(label))) {
+              core.setFailed(
+                `PR must have at least one of these labels: ${validLabels.join(", ")}`,
+              );
+            }
