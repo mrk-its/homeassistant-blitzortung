@@ -510,9 +510,10 @@ async def test_user_flow_success_zone_home(hass: HomeAssistant) -> None:
     assert result["result"].unique_id == ZONE_HOME
 
 
+@pytest.mark.usefixtures("mock_mqtt")
 @pytest.mark.asyncio
 async def test_zone_home_without_coordinates(hass: HomeAssistant) -> None:
-    """Test the flow for zone.home entity without coordinates."""
+    """Test the flow recovers once zone.home provides coordinates."""
     hass.states.async_set(ZONE_HOME, None, {})
 
     result = await hass.config_entries.flow.async_init(
@@ -535,12 +536,28 @@ async def test_zone_home_without_coordinates(hass: HomeAssistant) -> None:
         user_input={CONF_LOCATION_ENTITY: ZONE_HOME},
     )
 
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "entity"
     assert result["errors"] == {"base": "entity_without_coordinates"}
 
+    hass.states.async_set(ZONE_HOME, "0", {ATTR_LATITUDE: 50.0, ATTR_LONGITUDE: 10.0})
 
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        user_input={CONF_LOCATION_ENTITY: ZONE_HOME},
+    )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_LOCATION_ENTITY] == ZONE_HOME
+    assert result["result"].unique_id == ZONE_HOME
+
+
+@pytest.mark.usefixtures("mock_mqtt")
 @pytest.mark.asyncio
-async def test_location_entity_without_unique_id(hass: HomeAssistant) -> None:
-    """Test the flow for location entity without unique ID."""
+async def test_location_entity_without_unique_id(
+    hass: HomeAssistant, entity_registry: er.EntityRegistry
+) -> None:
+    """Test the flow recovers once the location entity has a unique ID."""
     entity_id = "device_tracker.test_phone"
     attrs = {ATTR_LATITUDE: 50.0, ATTR_LONGITUDE: 10.0}
     hass.states.async_set(entity_id, STATE_HOME, attrs)
@@ -565,14 +582,37 @@ async def test_location_entity_without_unique_id(hass: HomeAssistant) -> None:
         user_input={CONF_LOCATION_ENTITY: entity_id},
     )
 
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "entity"
     assert result["errors"] == {"base": "entity_without_unique_id"}
 
+    # The registry would not reuse an entity ID that already has a state.
+    hass.states.async_remove(entity_id)
+    entity_registry.async_get_or_create(
+        "device_tracker",
+        "device_tracker",
+        "unique_1234",
+        suggested_object_id="test_phone",
+        original_name="Test phone",
+    )
+    hass.states.async_set(entity_id, STATE_HOME, attrs)
 
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        user_input={CONF_LOCATION_ENTITY: entity_id},
+    )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_LOCATION_ENTITY] == entity_id
+    assert result["result"].unique_id == "device_tracker_unique_1234"
+
+
+@pytest.mark.usefixtures("mock_mqtt")
 @pytest.mark.asyncio
 async def test_location_entity_without_coordinates(
     hass: HomeAssistant, entity_registry: er.EntityRegistry
 ) -> None:
-    """Test the flow for location entity without coordinates."""
+    """Test the flow recovers once the location entity provides coordinates."""
     entity_id = "device_tracker.test_phone"
     entity_registry.async_get_or_create(
         "device_tracker",
@@ -603,7 +643,48 @@ async def test_location_entity_without_coordinates(
         user_input={CONF_LOCATION_ENTITY: entity_id},
     )
 
+    assert result["type"] is FlowResultType.FORM
+    assert result["step_id"] == "entity"
     assert result["errors"] == {"base": "entity_without_coordinates"}
+
+    hass.states.async_set(
+        entity_id, STATE_HOME, {ATTR_LATITUDE: 50.0, ATTR_LONGITUDE: 10.0}
+    )
+
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        user_input={CONF_LOCATION_ENTITY: entity_id},
+    )
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["data"][CONF_LOCATION_ENTITY] == entity_id
+    assert result["result"].unique_id == "device_tracker_unique_1234"
+
+
+@pytest.mark.asyncio
+async def test_user_flow_already_configured_entity(
+    hass: HomeAssistant,
+    mock_config_entry_location_entity: MockConfigEntry,
+    mock_location_entity: str,
+) -> None:
+    """Test the flow aborts for a location entity that is already configured."""
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        user_input={CONF_CONFIG_TYPE: CONFIG_TYPE_ENTITY},
+    )
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"],
+        user_input={CONF_LOCATION_ENTITY: mock_location_entity},
+    )
+
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "already_configured"
+    assert hass.config_entries.async_entries(DOMAIN) == [
+        mock_config_entry_location_entity
+    ]
 
 
 @pytest.mark.asyncio
