@@ -26,7 +26,12 @@ async def async_get_config_entry_diagnostics(
     _hass: HomeAssistant, config_entry: BlitzortungConfigEntry
 ) -> dict[str, Any]:
     """Return diagnostics for a config entry."""
-    coordinator = config_entry.runtime_data
+    redacted_entry = async_redact_data(config_entry.as_dict(), TO_REDACT)
+    # A disabled entry is never set up, so it has no runtime_data.
+    coordinator = getattr(config_entry, "runtime_data", None)
+    if coordinator is None:
+        return {"config_entry": redacted_entry, "coordinator": None}
+
     last_strike = (
         datetime.fromtimestamp(coordinator.last_time, UTC).isoformat()
         if coordinator.last_time
@@ -34,7 +39,7 @@ async def async_get_config_entry_diagnostics(
     )
 
     return {
-        "config_entry": async_redact_data(config_entry.as_dict(), TO_REDACT),
+        "config_entry": redacted_entry,
         "coordinator": {
             "integration_version": __version__,
             "connected": coordinator.is_connected,

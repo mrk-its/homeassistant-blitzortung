@@ -3,6 +3,7 @@
 import json
 
 import pytest
+from homeassistant.config_entries import ConfigEntryDisabler
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant.common import MockConfigEntry
 from pytest_homeassistant.components.diagnostics import (
@@ -13,6 +14,7 @@ from syrupy.assertion import SnapshotAssertion
 from syrupy.filters import props
 
 
+@pytest.mark.freeze_time("2026-01-01 00:00:00+00:00")
 @pytest.mark.usefixtures("mock_mqtt", "mock_location_entity")
 @pytest.mark.parametrize(
     ("entry_fixture", "secrets"),
@@ -46,6 +48,25 @@ async def test_diagnostics(
     dumped = json.dumps(result)
     for secret in (*secrets, entry.unique_id):
         assert secret not in dumped
-    assert result == snapshot(
-        exclude=props("entry_id", "created_at", "modified_at", "integration_version")
+    assert result == snapshot(exclude=props("entry_id", "integration_version"))
+
+
+@pytest.mark.freeze_time("2026-01-01 00:00:00+00:00")
+@pytest.mark.usefixtures("mock_mqtt", "mock_location_entity")
+async def test_diagnostics_disabled_entry(
+    hass: HomeAssistant,
+    hass_client: ClientSessionGenerator,
+    snapshot: SnapshotAssertion,
+    mock_config_entry_coordinates: MockConfigEntry,
+) -> None:
+    """A disabled entry has no runtime data but diagnostics still work."""
+    entry = mock_config_entry_coordinates
+    await hass.config_entries.async_set_disabled_by(
+        entry.entry_id, ConfigEntryDisabler.USER
     )
+
+    result = await get_diagnostics_for_config_entry(hass, hass_client, entry)
+
+    assert result["coordinator"] is None
+    assert "50.0" not in json.dumps(result)
+    assert result == snapshot(exclude=props("entry_id"))
