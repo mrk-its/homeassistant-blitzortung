@@ -8,14 +8,16 @@ on:
       - labeled
       - unlabeled
       - synchronize
-  workflow_call:
 
 permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 jobs:
   pr_labels:
     name: Verify
-    permissions: {}
     runs-on: ubuntu-latest
     steps:
       - name: Verify PR has a valid label
@@ -25,7 +27,7 @@ jobs:
             const validLabels = [
               "breaking-change", "bugfix", "documentation", "enhancement",
               "refactor", "performance", "new-feature", "maintenance", "ci",
-              "dependencies", "tests"
+              "dependencies", "tests",
             ];
             const labels = context.payload.pull_request.labels.map(
               ({ name }) => name,
