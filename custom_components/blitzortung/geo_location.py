@@ -25,6 +25,10 @@ from .const import ATTR_EXTERNAL_ID, ATTR_PUBLICATION_DATE, ATTRIBUTION, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
+# Entities are pushed by the coordinator and never polled, so there is no
+# update call to limit.
+PARALLEL_UPDATES = 0
+
 SIGNAL_DELETE_ENTITY = "blitzortung_delete_entity_{0}"
 
 
