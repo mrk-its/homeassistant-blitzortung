@@ -369,6 +369,7 @@ class BlitzortungCoordinator:
         self.callbacks = []
         self.lightning_callbacks = []
         self.on_tick_callbacks = []
+        self.location_callbacks: list[Callable[[], None]] = []
 
         self._disconnect_callbacks = []
         self.unloading = False
@@ -449,6 +450,8 @@ class BlitzortungCoordinator:
             )
             for sensor in self.sensors:
                 sensor.async_write_ha_state()
+            for cb in self.location_callbacks:
+                cb()
 
     def _apply_location_entity_state(self, state: Any) -> bool:
         """Apply coordinates from a state object. Returns True if changed."""
@@ -600,6 +603,7 @@ class BlitzortungCoordinator:
         self.callbacks.clear()
         self.lightning_callbacks.clear()
         self.on_tick_callbacks.clear()
+        self.location_callbacks.clear()
 
         if self._location_unsubscribe:
             self._location_unsubscribe()
@@ -671,6 +675,10 @@ class BlitzortungCoordinator:
     def register_lightning_receiver(self, lightning_cb: Callable) -> None:
         """Register a callback to be called on each lightning strike."""
         self.lightning_callbacks.append(lightning_cb)
+
+    def register_location_receiver(self, location_cb: Callable[[], None]) -> None:
+        """Register a callback to be called when the tracked location changes."""
+        self.location_callbacks.append(location_cb)
 
     def register_on_tick(self, on_tick_cb: Callable) -> None:
         """Register a callback to be called on each tick."""

@@ -80,6 +80,7 @@ MIN_LOCATION_CHANGE_MULTIPLIER = 0.25
 ATTR_LAT = "lat"
 ATTR_LON = "lon"
 ATTRIBUTION = "Data provided by blitzortung.org"
+MANUFACTURER = "Blitzortung.org"
 ATTR_EXTERNAL_ID = "external_id"
 ATTR_PUBLICATION_DATE = "publication_date"
 
