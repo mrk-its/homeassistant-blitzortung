@@ -2,65 +2,65 @@
   "config": {
     "step": {
       "user": {
-        "description": "Seleciona o tipo de configuração da integração Blitzortung.\n\nOs dados desta integração vêm de um servidor MQTT público mantido especificamente para este projeto. Mantê-lo online custa dinheiro todos os meses, por isso, se a integração te for útil, considera apoiar a manutenção do servidor em [buymeacoffee.com/emrk]({donate_url}).",
+        "description": "Seleciona o tipo de configura\u00e7\u00e3o da integra\u00e7\u00e3o Blitzortung.\n\nOs dados desta integra\u00e7\u00e3o v\u00eam de um servidor MQTT p\u00fablico mantido especificamente para este projeto. Mant\u00ea-lo online custa dinheiro todos os meses, por isso, se a integra\u00e7\u00e3o te for \u00fatil, considera apoiar a manuten\u00e7\u00e3o do servidor em [buymeacoffee.com/emrk]({donate_url}).",
         "data": {
-          "config_type": "Tipo de configuração"
+          "config_type": "Tipo de configura\u00e7\u00e3o"
         },
         "data_description": {
-          "config_type": "A integração pode ser configurada com coordenadas fixas ou seguir a entidade de localização."
+          "config_type": "A integra\u00e7\u00e3o pode ser configurada com coordenadas fixas ou seguir a entidade de localiza\u00e7\u00e3o."
         }
       },
       "entity": {
         "data": {
-          "location_entity": "Entidade de localização"
+          "location_entity": "Entidade de localiza\u00e7\u00e3o"
         },
         "data_description": {
-          "location_entity": "A entidade `device_tracker`, `person` ou `zone` cuja localização a integração vai usar."
+          "location_entity": "A entidade `device_tracker`, `person` ou `zone` cuja localiza\u00e7\u00e3o a integra\u00e7\u00e3o vai usar."
         }
       },
       "coordinates": {
         "data": {
-          "name": "Nome da instância da integração",
-          "location": "Localização"
+          "name": "Nome da inst\u00e2ncia da integra\u00e7\u00e3o",
+          "location": "Localiza\u00e7\u00e3o"
         },
         "data_description": {
-          "name": "O nome que a integração vai usar para esta configuração.",
-          "location": "A localização para a qual os relâmpagos vão ser detetados."
+          "name": "O nome que a integra\u00e7\u00e3o vai usar para esta configura\u00e7\u00e3o.",
+          "location": "A localiza\u00e7\u00e3o para a qual os rel\u00e2mpagos v\u00e3o ser detetados."
         }
       },
       "reconfigure": {
-        "description": "Atualizar a configuração de {name}.",
+        "description": "Atualizar a configura\u00e7\u00e3o de {name}.",
         "data": {
-          "location": "Localização"
+          "location": "Localiza\u00e7\u00e3o"
         },
         "data_description": {
-          "location": "A localização para a qual os relâmpagos vão ser detetados."
+          "location": "A localiza\u00e7\u00e3o para a qual os rel\u00e2mpagos v\u00e3o ser detetados."
         }
       }
     },
     "error": {
-      "entity_without_unique_id": "A entidade selecionada não tem um identificador único; usa uma entidade diferente.",
-      "entity_without_coordinates": "A entidade selecionada não fornece coordenadas."
+      "entity_without_unique_id": "A entidade selecionada n\u00e3o tem um identificador \u00fanico; usa uma entidade diferente.",
+      "entity_without_coordinates": "A entidade selecionada n\u00e3o fornece coordenadas."
     },
     "abort": {
-      "already_configured": "O serviço já está configurado",
-      "reconfigure_successful": "A reconfiguração foi concluída com sucesso",
-      "reconfigure_not_supported": "A reconfiguração não é suportada em entradas configuradas com uma entidade."
+      "already_configured": "O servi\u00e7o j\u00e1 est\u00e1 configurado",
+      "reconfigure_successful": "A reconfigura\u00e7\u00e3o foi conclu\u00edda com sucesso",
+      "reconfigure_not_supported": "A reconfigura\u00e7\u00e3o n\u00e3o \u00e9 suportada em entradas configuradas com uma entidade."
     }
   },
   "options": {
     "step": {
       "init": {
-        "title": "Opções do Blitzortung",
+        "title": "Op\u00e7\u00f5es do Blitzortung",
         "data": {
-          "radius": "Raio de deteção de relâmpagos",
+          "radius": "Raio de dete\u00e7\u00e3o de rel\u00e2mpagos",
           "time_window": "Janela de tempo",
-          "max_tracked_lightnings": "Número máximo de relâmpagos"
+          "max_tracked_lightnings": "N\u00famero m\u00e1ximo de rel\u00e2mpagos"
         },
         "data_description": {
-          "radius": "Raio do círculo dentro do qual os relâmpagos vão ser detetados.",
-          "time_window": "Tempo de vida dos relâmpagos seguidos, em minutos.",
-          "max_tracked_lightnings": "Número máximo de relâmpagos seguidos. Define 0 para não criar entidades de relâmpagos (os sensores continuam a funcionar)."
+          "radius": "Raio do c\u00edrculo dentro do qual os rel\u00e2mpagos v\u00e3o ser detetados.",
+          "time_window": "Tempo de vida dos rel\u00e2mpagos seguidos, em minutos.",
+          "max_tracked_lightnings": "N\u00famero m\u00e1ximo de rel\u00e2mpagos seguidos. Define 0 para n\u00e3o criar entidades de rel\u00e2mpagos (os sensores continuam a funcionar)."
         }
       }
     }
@@ -70,13 +70,13 @@
       "message": "Falha ao ligar ao servidor MQTT do Blitzortung: {error}"
     },
     "no_coordinates_from_entity": {
-      "message": "A entidade {location_entity} não fornece coordenadas."
+      "message": "A entidade {location_entity} n\u00e3o fornece coordenadas."
     }
   },
   "selector": {
     "config_type": {
       "options": {
-        "entity": "Entidade de localização",
+        "entity": "Entidade de localiza\u00e7\u00e3o",
         "coordinates": "Coordenadas"
       }
     }
@@ -84,7 +84,7 @@
   "entity": {
     "sensor": {
       "azimuth": {
-        "name": "Azimute do relâmpago",
+        "name": "Azimute do rel\u00e2mpago",
         "state_attributes": {
           "lat": {
             "name": "Latitude"
@@ -95,10 +95,10 @@
         }
       },
       "counter": {
-        "name": "Contador de relâmpagos"
+        "name": "Contador de rel\u00e2mpagos"
       },
       "distance": {
-        "name": "Distância do relâmpago",
+        "name": "Dist\u00e2ncia do rel\u00e2mpago",
         "state_attributes": {
           "lat": {
             "name": "Latitude"
@@ -115,7 +115,7 @@
       "fix_flow": {
         "step": {
           "init": {
-            "description": "Um número elevado de relâmpagos seguidos ({tracked_lightnings}) pode levar a um maior uso de memória, a uma interface instável ou a um crescimento descontrolado da base de dados.\n\nEscolhe se queres reduzir o número de relâmpagos seguidos ou ignorar o problema. Também podes alterar tu o número de relâmpagos seguidos nas opções da entrada de configuração.",
+            "description": "Um n\u00famero elevado de rel\u00e2mpagos seguidos ({tracked_lightnings}) pode levar a um maior uso de mem\u00f3ria, a uma interface inst\u00e1vel ou a um crescimento descontrolado da base de dados.\n\nEscolhe se queres reduzir o n\u00famero de rel\u00e2mpagos seguidos ou ignorar o problema. Tamb\u00e9m podes alterar tu o n\u00famero de rel\u00e2mpagos seguidos nas op\u00e7\u00f5es da entrada de configura\u00e7\u00e3o.",
             "menu_options": {
               "confirm": "Reduzir para {max_tracked_lightnings}",
               "ignore": "Ignorar"
@@ -124,30 +124,30 @@
         },
         "abort": {
           "issue_ignored": "Problema ignorado",
-          "entry_not_found": "A entrada de configuração já não existe."
+          "entry_not_found": "A entrada de configura\u00e7\u00e3o j\u00e1 n\u00e3o existe."
         }
       },
-      "title": "{name}: número elevado de relâmpagos seguidos"
+      "title": "{name}: n\u00famero elevado de rel\u00e2mpagos seguidos"
     },
     "radius_max_warning": {
       "fix_flow": {
         "step": {
           "confirm": {
-            "description": "O raio de deteção de relâmpagos configurado ({radius}) excede o máximo de {radius_max}. Os dados desta integração vêm de um servidor MQTT público cujos custos aumentam com a área que cada utilizador subscreve. Para manter o serviço sustentável, o raio máximo foi reduzido para {radius_max}.\n\nSubmete para reduzir o raio para {radius_max}, ou altera-o tu nas opções da entrada de configuração. Este problema não pode ser ignorado e volta a aparecer depois de cada reinício até o raio ser de {radius_max} ou menos.\n\nSe quiseres ajudar a cobrir os custos do servidor, podes apoiar o projeto em [buymeacoffee.com/emrk]({donate_url}).",
+            "description": "O raio de dete\u00e7\u00e3o de rel\u00e2mpagos configurado ({radius}) excede o m\u00e1ximo de {radius_max}. Os dados desta integra\u00e7\u00e3o v\u00eam de um servidor MQTT p\u00fablico cujos custos aumentam com a \u00e1rea que cada utilizador subscreve. Para manter o servi\u00e7o sustent\u00e1vel, o raio m\u00e1ximo foi reduzido para {radius_max}.\n\nSubmete para reduzir o raio para {radius_max}, ou altera-o tu nas op\u00e7\u00f5es da entrada de configura\u00e7\u00e3o. Este problema n\u00e3o pode ser ignorado e volta a aparecer depois de cada rein\u00edcio at\u00e9 o raio ser de {radius_max} ou menos.\n\nSe quiseres ajudar a cobrir os custos do servidor, podes apoiar o projeto em [buymeacoffee.com/emrk]({donate_url}).",
             "submit": "Reduzir o raio"
           }
         },
         "abort": {
-          "entry_not_found": "A entrada de configuração já não existe."
+          "entry_not_found": "A entrada de configura\u00e7\u00e3o j\u00e1 n\u00e3o existe."
         }
       },
-      "title": "{name}: raio de deteção de relâmpagos elevado"
+      "title": "{name}: raio de dete\u00e7\u00e3o de rel\u00e2mpagos elevado"
     },
     "time_window_max_warning": {
       "fix_flow": {
         "step": {
           "init": {
-            "description": "Uma janela de tempo grande ({time_window}) pode levar a um maior uso de memória, a uma interface instável ou a um crescimento descontrolado da base de dados.\n\nEscolhe se queres reduzir a janela de tempo ou ignorar este problema. Também podes alterar tu a janela de tempo nas opções da entrada de configuração.",
+            "description": "Uma janela de tempo grande ({time_window}) pode levar a um maior uso de mem\u00f3ria, a uma interface inst\u00e1vel ou a um crescimento descontrolado da base de dados.\n\nEscolhe se queres reduzir a janela de tempo ou ignorar este problema. Tamb\u00e9m podes alterar tu a janela de tempo nas op\u00e7\u00f5es da entrada de configura\u00e7\u00e3o.",
             "menu_options": {
               "confirm": "Reduzir para {time_window_max}",
               "ignore": "Ignorar"
@@ -156,7 +156,7 @@
         },
         "abort": {
           "issue_ignored": "Problema ignorado",
-          "entry_not_found": "A entrada de configuração já não existe."
+          "entry_not_found": "A entrada de configura\u00e7\u00e3o j\u00e1 n\u00e3o existe."
         }
       },
       "title": "{name}: janela de tempo grande"
