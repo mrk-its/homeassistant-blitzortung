@@ -20,7 +20,7 @@ from homeassistant.const import (
     UnitOfLength,
     UnitOfTime,
 )
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
@@ -36,6 +36,7 @@ from .const import (
     BLITZORTUNG_CONFIG,
     BLIZORTUNG_URL,
     DOMAIN,
+    MANUFACTURER,
     SERVER_STATS,
     SW_VERSION,
 )
@@ -47,6 +48,11 @@ _LOGGER = logging.getLogger(__name__)
 # Entities are pushed by the coordinator and never polled, so there is no
 # update call to limit.
 PARALLEL_UPDATES = 0
+
+
+def _configuration_url(coordinator: BlitzortungCoordinator) -> str:
+    """Return the Blitzortung map URL centered on the monitored location."""
+    return BLIZORTUNG_URL.format(lat=coordinator.latitude, lon=coordinator.longitude)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -74,12 +80,11 @@ class BlitzortungSensor(BlitzortungEntity, SensorEntity):
         self._attr_device_info = DeviceInfo(
             name=integration_name,
             identifiers={(DOMAIN, unique_prefix)},
+            manufacturer=MANUFACTURER,
             model="Blitzortung Lightning Detector",
             sw_version=SW_VERSION,
             entry_type=DeviceEntryType.SERVICE,
-            configuration_url=BLIZORTUNG_URL.format(
-                lat=coordinator.latitude, lon=coordinator.longitude
-            ),
+            configuration_url=_configuration_url(coordinator),
         )
         self.entity_description = description
 
@@ -323,6 +328,18 @@ async def async_setup_entry(
     ]
 
     async_add_entities(sensors, False)
+
+    @callback
+    def update_configuration_url() -> None:
+        """Point the device link at the new location of the tracked entity."""
+        if device_entry := device_registry.async_get_device_by_identifier(
+            (DOMAIN, unique_prefix), config_entry.entry_id
+        ):
+            device_registry.async_update_device(
+                device_entry.id, configuration_url=_configuration_url(coordinator)
+            )
+
+    coordinator.register_location_receiver(update_configuration_url)
 
     config = hass.data[BLITZORTUNG_CONFIG]
     if config.get(SERVER_STATS):
