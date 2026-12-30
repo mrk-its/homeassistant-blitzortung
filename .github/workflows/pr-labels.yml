@@ -9,11 +9,8 @@ on:
       - unlabeled
       - synchronize
 
+# The action reads the labels from the event payload, so it needs no token.
 permissions: {}
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
 
 jobs:
   pr_labels:
@@ -21,19 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Verify PR has a valid label
-        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3  # v9.0.0
+        uses: ludeeus/action-require-labels@be19cd7f04c6fad46a85336f9e9cebdf961807bb  # 2.0.0
         with:
-          script: |
-            const validLabels = [
-              "breaking-change", "bugfix", "documentation", "enhancement",
-              "refactor", "performance", "new-feature", "maintenance", "ci",
-              "dependencies", "tests",
-            ];
-            const labels = context.payload.pull_request.labels.map(
-              ({ name }) => name,
-            );
-            if (!labels.some((label) => validLabels.includes(label))) {
-              core.setFailed(
-                `PR must have at least one of these labels: ${validLabels.join(", ")}`,
-              );
-            }
+          labels: >-
+            breaking-change, bugfix, documentation, enhancement, tests,
+            refactor, performance, new-feature, maintenance, ci, dependencies
